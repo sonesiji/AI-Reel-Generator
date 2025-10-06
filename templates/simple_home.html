@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Reels | Smart Story Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #020617 80%);
+      color: white;
+      line-height: 1.7;
+      letter-spacing: 0.02em;
+      overflow-x: hidden;
+    }
+
+    header {
+      backdrop-filter: blur(12px);
+      background: rgba(26, 29, 46, 0.85);
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.6);
+    }
+
+    .glow {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: -1;
+    }
+
+    .glow::before {
+      content: "";
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(59,130,246,0.3), rgba(139,92,246,0.2));
+      filter: blur(120px);
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="fixed w-full top-0 z-50 py-4">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+      <h1 class="text-2xl font-extrabold tracking-tight">AI Reels</h1>
+      <nav class="space-x-8 text-gray-300 font-medium">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="/gallery/" class="hover:text-white transition">Gallery</a>
+        <a href="#contact" class="hover:text-white transition">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative flex flex-col justify-center items-center text-center min-h-screen px-6 py-20">
+    <div class="glow"></div>
+    <div data-aos="fade-up" data-aos-duration="1000" class="max-w-4xl">
+      <h1 class="text-5xl md:text-6xl font-black text-white mb-6 leading-tight">
+        We built AI Reels, so you don't have to.
+      </h1>
+      <p class="text-xl text-gray-300 mb-12 leading-relaxed">
+        Boost engagement, retention, and revenue by adding
+        <strong class="text-blue-400">AI-generated Stories & Vertical Reels</strong>
+        to your platform — just like TikTok and Instagram.
+      </p>
+
+      <!-- Create Form -->
+      <form id="createForm" class="max-w-2xl mx-auto mb-8">
+        <div class="bg-gray-800 bg-opacity-50 backdrop-blur-lg rounded-2xl p-8 border border-gray-700">
+          <h3 class="text-2xl font-bold mb-4">Create Your Video Reel</h3>
+          <textarea 
+            id="themeInput"
+            rows="4"
+            placeholder="Describe your video idea... (e.g., Space adventure with astronauts)"
+            class="w-full px-6 py-4 bg-gray-900 border-2 border-gray-700 rounded-xl focus:border-blue-500 focus:outline-none text-white placeholder-gray-500 mb-4"
+            maxlength="200"
+            required
+          ></textarea>
+          <div class="text-right text-sm text-gray-400 mb-4">
+            <span id="charCount">0</span>/200
+          </div>
+          <button 
+            type="submit"
+            class="w-full btn-primary px-8 py-4 rounded-xl text-lg font-semibold"
+          >
+            Generate Video Now
+          </button>
+        </div>
+      </form>
+
+      <div class="flex flex-wrap gap-3 justify-center">
+        <button onclick="fill('Space adventure with astronauts exploring alien planet')" 
+                class="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition">
+          🚀 Space
+        </button>
+        <button onclick="fill('Magical forest with glowing creatures')" 
+                class="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition">
+          🌲 Forest
+        </button>
+        <button onclick="fill('Underwater city with sea creatures')" 
+                class="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition">
+          🌊 Ocean
+        </button>
+        <button onclick="fill('Cyberpunk city at night')" 
+                class="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-700 rounded-lg text-sm transition">
+          🌃 Cyberpunk
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="py-24 bg-gray-900 bg-opacity-40">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-4xl font-extrabold mb-12" data-aos="fade-up">Why Choose AI Reels?</h2>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div data-aos="fade-up" data-aos-delay="100">
+          <h3 class="text-2xl font-bold mb-4 text-blue-400">AI Story Generator</h3>
+          <p class="text-gray-400">
+            Create theme-based stories instantly using AI — no manual writing or editing required.
+          </p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="200">
+          <h3 class="text-2xl font-bold mb-4 text-blue-400">Visual Scene Creator</h3>
+          <p class="text-gray-400">
+            Generate visuals and characters automatically to match your story’s theme and tone.
+          </p>
+        </div>
+        <div data-aos="fade-up" data-aos-delay="300">
+          <h3 class="text-2xl font-bold mb-4 text-blue-400">Smart Reel Builder</h3>
+          <p class="text-gray-400">
+            Automatically compile short scenes into vertical video reels ready for social media.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-10 bg-gray-950">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="text-gray-400 text-sm mb-4">
+        Built with ❤️ by the AI Reel Creator Team — empowering creators and brands with AI-driven storytelling.
+      </p>
+      <p class="text-gray-600 text-xs">
+        © 2025 AI Reels. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+
+    // Character counter
+    const input = document.getElementById('themeInput');
+    const counter = document.getElementById('charCount');
+    
+    input.addEventListener('input', (e) => {
+      const len = e.target.value.length;
+      counter.textContent = len > 200 ? 200 : len;
+      if (len > 200) e.target.value = e.target.value.substring(0, 200);
+    });
+    
+    // Fill idea
+    function fill(text) {
+      input.value = text;
+      counter.textContent = text.length;
+      input.focus();
+    }
+    
+    // Form submission
+    document.getElementById('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const theme = input.value.trim();
+      if (!theme) return;
+      
+      const btn = e.target.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Creating...';
+      
+      try {
+        const res = await fetch('/api/create-reel/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ theme })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          window.location.href = `/processing/${data.story_id}/`;
+        } else {
+          throw new Error(data.error || 'Failed to create reel');
+        }
+      } catch (error) {
+        alert('Error: ' + error.message);
+        btn.disabled = false;
+        btn.textContent = 'Generate Video Now';
+      }
+    });
+  </script>
+</body>
+</html>

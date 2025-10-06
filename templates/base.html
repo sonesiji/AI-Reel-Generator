@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Reel Creator - Transform Ideas into Videos{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        /* ===== FONTS & BASE STYLES ===== */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        
+        :root {
+            /* Modern Color Palette */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #ec4899;
+            --secondary-dark: #db2777;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            
+            /* Gradients */
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            --secondary-gradient: linear-gradient(135deg, #ec4899 0%, #f59e0b 100%);
+            --success-gradient: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+            --dark-gradient: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            --rainbow-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 25%, #ec4899 50%, #f59e0b 75%, #10b981 100%);
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+            --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+            --shadow-2xl: 0 25px 50px rgba(0,0,0,0.25);
+            --shadow-glow: 0 0 30px rgba(99, 102, 241, 0.3);
+            
+            /* Transitions */
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+        }
+        
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-gradient);
+            border-radius: 6px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+        }
+        
+        /* ===== GRADIENT UTILITIES ===== */
+        .gradient-bg {
+            background: var(--primary-gradient);
+        }
+        
+        .gradient-bg-animated {
+            background: var(--rainbow-gradient);
+            background-size: 300% 300%;
+            animation: gradientShift 10s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .gradient-text {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .gradient-text-animated {
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--primary));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientTextFlow 3s linear infinite;
+        }
+        
+        @keyframes gradientTextFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+        
+        /* ===== GLASS MORPHISM ===== */
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* ===== CARD EFFECTS ===== */
+        .card-hover {
+            transition: all var(--transition-base);
+            cursor: pointer;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-2xl);
+        }
+        
+        .card-3d {
+            transform-style: preserve-3d;
+            transition: transform var(--transition-base);
+        }
+        
+        .card-3d:hover {
+            transform: perspective(1000px) rotateX(5deg) rotateY(5deg);
+        }
+        
+        /* ===== GLOW EFFECTS ===== */
+        .pulse-glow {
+            animation: pulseGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+            }
+            50% {
+                box-shadow: 0 0 40px rgba(99, 102, 241, 0.8), 0 0 60px rgba(139, 92, 246, 0.4);
+            }
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 10px rgba(99, 102, 241, 0.5),
+                        0 0 20px rgba(99, 102, 241, 0.3),
+                        0 0 30px rgba(99, 102, 241, 0.2);
+        }
+        
+        .neon-glow:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.7),
+                        0 0 40px rgba(139, 92, 246, 0.5),
+                        0 0 60px rgba(236, 72, 153, 0.3);
+        }
+        
+        /* ===== LOADING ANIMATIONS ===== */
+        .spinner {
+            border: 4px solid rgba(99, 102, 241, 0.1);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .spinner-dots {
+            display: inline-flex;
+            gap: 8px;
+        }
+        
+        .spinner-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+            animation: dotBounce 1.4s infinite ease-in-out both;
+        }
+        
+        .spinner-dots span:nth-child(1) { animation-delay: -0.32s; }
+        .spinner-dots span:nth-child(2) { animation-delay: -0.16s; }
+        
+        @keyframes dotBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        
+        /* ===== FLOATING ANIMATIONS ===== */
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating-slow {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* ===== SLIDE ANIMATIONS ===== */
+        .slide-in-bottom {
+            animation: slideInBottom 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes slideInBottom {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        /* ===== FADE ANIMATIONS ===== */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* ===== SCALE ANIMATIONS ===== */
+        .scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .zoom-hover {
+            transition: transform var(--transition-base);
+        }
+        
+        .zoom-hover:hover {
+            transform: scale(1.1);
+        }
+        
+        /* ===== PROGRESS BARS ===== */
+        .progress-bar {
+            height: 4px;
+            background: var(--rainbow-gradient);
+            background-size: 300% 100%;
+            animation: progressSlide 2s linear infinite;
+        }
+        
+        @keyframes progressSlide {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 0%; }
+        }
+        
+        .progress-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 4px solid rgba(99, 102, 241, 0.2);
+            border-top-color: var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        /* ===== BUTTON EFFECTS ===== */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-shine::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left var(--transition-slow);
+        }
+        
+        .btn-shine:hover::before {
+            left: 100%;
+        }
+        
+        .btn-ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-ripple::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .btn-ripple:active::after {
+            width: 300px;
+            height: 300px;
+        }
+        
+        /* ===== INPUT EFFECTS ===== */
+        input:focus, textarea:focus {
+            transform: scale(1.02);
+            transition: all var(--transition-base);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            outline: none;
+        }
+        
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+        }
+        
+        /* ===== PARTICLE EFFECTS ===== */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        @keyframes float-particle {
+            0% {
+                transform: translateY(0) translateX(0) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(-10vh) translateX(5px) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(50px) scale(0.5);
+                opacity: 0;
+            }
+        }
+        
+        /* ===== SHIMMER EFFECT ===== */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        /* ===== STAGGER ANIMATIONS ===== */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        
+        /* ===== UTILITY CLASSES ===== */
+        .smooth-transition {
+            transition: all var(--transition-base);
+        }
+        
+        .shadow-glow {
+            box-shadow: var(--shadow-glow);
+        }
+        
+        .text-shadow {
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .backdrop-blur {
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <!-- Animated Background Particles -->
+    <div id="particles" class="fixed inset-0 pointer-events-none z-0"></div>
+    
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md relative z-10 sticky top-0 border-b border-gray-100">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center shadow-lg floating neon-glow">
+                        <i class="fas fa-film text-white text-2xl"></i>
+                    </div>
+                    <a href="/" class="text-3xl font-black gradient-text-animated">
+                        AI Reel Creator
+                    </a>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="/" class="text-gray-700 hover:text-indigo-600 smooth-transition flex items-center font-semibold text-lg group">
+                        <i class="fas fa-home mr-2 group-hover:scale-110 smooth-transition"></i>
+                        <span>Home</span>
+                    </a>
+                    <a href="/api/reels/" class="text-gray-700 hover:text-indigo-600 smooth-transition flex items-center font-semibold text-lg group" target="_blank">
+                        <i class="fas fa-video mr-2 group-hover:scale-110 smooth-transition"></i>
+                        <span>Gallery</span>
+                    </a>
+                    <div class="flex items-center space-x-2 gradient-bg px-5 py-2.5 rounded-lg shadow-lg neon-glow">
+                        <i class="fas fa-sparkles text-yellow-300 animate-pulse"></i>
+                        <span class="text-sm font-bold text-white">AI Powered</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+             
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-br from-gray-900 to-gray-800 border-t border-gray-700 mt-32 py-20 relative z-10">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <div class="flex justify-center items-center space-x-4 mb-8 fade-in-up">
+                    <div class="w-16 h-16 gradient-bg rounded-2xl flex items-center justify-center shadow-2xl neon-glow floating">
+                        <i class="fas fa-film text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-4xl font-black gradient-text-animated">AI Reel Creator</h3>
+                </div>
+                <p class="text-gray-300 text-2xl mb-10 font-semibold max-w-2xl mx-auto fade-in-up stagger-1">
+                    Transform ideas into stunning video reels with AI magic ✨
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-12">
+                    <div class="text-center card-hover p-6 rounded-xl bg-white/5 backdrop-blur fade-in-up stagger-2">
+                        <div class="w-16 h-16 gradient-bg rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fas fa-robot text-3xl text-white"></i>
+                        </div>
+                        <p class="text-lg text-white font-bold">AI Generated</p>
+                        <p class="text-sm text-gray-400 mt-2">Powered by advanced AI</p>
+                    </div>
+                    <div class="text-center card-hover p-6 rounded-xl bg-white/5 backdrop-blur fade-in-up stagger-3">
+                        <div class="w-16 h-16 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fas fa-bolt text-3xl text-white"></i>
+                        </div>
+                        <p class="text-lg text-white font-bold">Lightning Fast</p>
+                        <p class="text-sm text-gray-400 mt-2">Create in seconds</p>
+                    </div>
+                    <div class="text-center card-hover p-6 rounded-xl bg-white/5 backdrop-blur fade-in-up stagger-4">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-4 neon-glow">
+                            <i class="fas fa-heart text-3xl text-white"></i>
+                        </div>
+                        <p class="text-lg text-white font-bold">Made with Love</p>
+                        <p class="text-sm text-gray-400 mt-2">Crafted for creators</p>
+                    </div>
+                </div>
+                <div class="border-t border-gray-700 pt-8">
+                    <p class="text-gray-400 text-base">
+                        © 2025 AI Reel Creator. All rights reserved.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Particle Animation Script -->
+    <script>
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.width = Math.random() * 10 + 5 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = `rgba(102, 126, 234, ${Math.random() * 0.5 + 0.2})`;
+            particle.style.animation = `float-particle ${Math.random() * 10 + 15}s linear infinite`;
+            particle.style.animationDelay = Math.random() * 5 + 's';
+            
+            document.getElementById('particles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 20000);
+        }
+        
+        // Create particles periodically
+        setInterval(createParticle, 500);
+        
+        // Create initial particles
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createParticle, i * 200);
+        }
+    </script>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

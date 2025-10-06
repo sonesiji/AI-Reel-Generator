@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Reel Creator - Create Stunning Videos with AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .gradient-bg {
+            background: linear-gradient(-45deg, #6366f1, #8b5cf6, #ec4899, #f59e0b);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/80 backdrop-blur-xl border-b border-gray-100 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                        <i class="fas fa-film text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">AI Reel Creator</span>
+                </div>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#features" class="text-gray-600 hover:text-gray-900 font-medium transition">Features</a>
+                    <a href="#examples" class="text-gray-600 hover:text-gray-900 font-medium transition">Examples</a>
+                    <a href="#how" class="text-gray-600 hover:text-gray-900 font-medium transition">How it Works</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-6 relative overflow-hidden">
+        <!-- Background Decoration -->
+        <div class="absolute inset-0 -z-10">
+            <div class="absolute top-0 left-0 w-96 h-96 bg-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+            <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-0 left-1/2 w-96 h-96 bg-pink-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 4s;"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-4xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-2 bg-indigo-50 px-4 py-2 rounded-full mb-6 animate-fade-in-up">
+                    <span class="w-2 h-2 bg-indigo-600 rounded-full animate-pulse"></span>
+                    <span class="text-sm font-semibold text-indigo-600">AI-Powered Video Creation</span>
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-black text-gray-900 mb-6 leading-tight animate-fade-in-up stagger-1">
+                    Create Stunning<br>
+                    <span class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">Video Reels</span><br>
+                    in Seconds
+                </h1>
+                
+                <p class="text-xl text-gray-600 mb-12 animate-fade-in-up stagger-2">
+                    Transform any idea into a professional video reel with AI-generated<br class="hidden md:block">
+                    visuals, storytelling, and music. No editing skills required.
+                </p>
+
+                <!-- Input Form -->
+                <div class="max-w-3xl mx-auto animate-fade-in-up stagger-3">
+                    <form id="createForm" class="relative">
+                        <div class="flex gap-3">
+                            <div class="flex-1 relative">
+                                <input 
+                                    type="text" 
+                                    id="themeInput"
+                                    placeholder="Describe your video idea... (e.g., Space adventure with astronauts)"
+                                    class="w-full px-6 py-5 text-lg border-2 border-gray-200 rounded-2xl focus:border-indigo-600 focus:outline-none transition"
+                                    maxlength="200"
+                                    required
+                                >
+                                <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm text-gray-400">
+                                    <span id="charCount">0</span>/200
+                                </span>
+                            </div>
+                            <button 
+                                type="submit"
+                                class="px-8 py-5 btn-primary text-white font-bold rounded-2xl shadow-lg"
+                            >
+                                <i class="fas fa-magic mr-2"></i>Create
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Quick Ideas -->
+                    <div class="mt-6 flex flex-wrap gap-3 justify-center">
+                        <button onclick="fillIdea('Space adventure with astronauts exploring alien planet')" 
+                                class="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:border-indigo-600 hover:text-indigo-600 transition">
+                            🚀 Space
+                        </button>
+                        <button onclick="fillIdea('Magical forest with glowing creatures')" 
+                                class="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:border-indigo-600 hover:text-indigo-600 transition">
+                            🌲 Forest
+                        </button>
+                        <button onclick="fillIdea('Underwater city with sea creatures')" 
+                                class="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:border-indigo-600 hover:text-indigo-600 transition">
+                            🌊 Ocean
+                        </button>
+                        <button onclick="fillIdea('Cyberpunk city at night')" 
+                                class="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium hover:border-indigo-600 hover:text-indigo-600 transition">
+                            🌃 Cyberpunk
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-16 animate-fade-in-up stagger-4">
+                    <div class="text-center">
+                        <div class="text-4xl font-black bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-2">24s</div>
+                        <div class="text-sm text-gray-600 font-medium">Video Duration</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-black bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">2min</div>
+                        <div class="text-sm text-gray-600 font-medium">Generation Time</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-4xl font-black bg-gradient-to-r from-pink-600 to-orange-600 bg-clip-text text-transparent mb-2">HD</div>
+                        <div class="text-sm text-gray-600 font-medium">Quality Output</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+                    Why Choose AI Reel Creator?
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Powerful features that make video creation effortless
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-bolt text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Lightning Fast</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Generate professional videos in just 2 minutes. No waiting, no hassle.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-robot text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">AI Powered</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Advanced AI creates stunning visuals, music, and storytelling automatically.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-8 hover-lift">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-500 to-orange-500 rounded-xl flex items-center justify-center mb-6">
+                        <i class="fas fa-star text-white text-2xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">HD Quality</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Professional quality output ready to share on any social media platform.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how" class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+                    How It Works
+                </h2>
+                <p class="text-xl text-gray-600">
+                    Three simple steps to your perfect video
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-black text-white">1</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Describe Your Idea</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Simply type what you want to see. Be as creative and detailed as you like!
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-black text-white">2</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">AI Creates Magic</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Watch as AI generates story, visuals, and music automatically.
+                    </p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl font-black text-white">3</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3">Download & Share</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        Get your professional video ready to share on any platform instantly!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Examples Section -->
+    <section id="examples" class="py-20 px-6 bg-gray-50">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">
+                    Recent Creations
+                </h2>
+                <p class="text-xl text-gray-600">
+                    See what others are creating with AI
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                {% if recent_stories %}
+                    {% for story in recent_stories %}
+                    <div class="bg-white rounded-2xl overflow-hidden hover-lift">
+                        <div class="aspect-video bg-gradient-to-br from-indigo-100 to-purple-100 flex items-center justify-center">
+                            <i class="fas fa-film text-6xl text-indigo-300"></i>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-gray-900 mb-2">{{ story.title }}</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-2">{{ story.theme }}</p>
+                            <a href="/result/{{ story.id }}/" class="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:gap-3 transition-all">
+                                Watch Video <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-3 text-center py-12">
+                        <i class="fas fa-video text-6xl text-gray-300 mb-4"></i>
+                        <p class="text-gray-500 text-lg">No reels created yet. Be the first!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-gray-200">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-film text-white"></i>
+                </div>
+                <span class="text-xl font-bold text-gray-900">AI Reel Creator</span>
+            </div>
+            <p class="text-gray-600 mb-6">
+                Transform your ideas into stunning video reels with AI magic ✨
+            </p>
+            <p class="text-gray-500 text-sm">
+                © 2025 AI Reel Creator. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Character counter
+        const input = document.getElementById('themeInput');
+        const counter = document.getElementById('charCount');
+        
+        input.addEventListener('input', (e) => {
+            const len = e.target.value.length;
+            counter.textContent = len > 200 ? 200 : len;
+            if (len > 200) e.target.value = e.target.value.substring(0, 200);
+        });
+        
+        // Fill idea
+        function fillIdea(text) {
+            input.value = text;
+            counter.textContent = text.length;
+            input.focus();
+        }
+        
+        // Form submission
+        document.getElementById('createForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const theme = input.value.trim();
+            if (!theme) return;
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Creating...';
+            
+            try {
+                const res = await fetch('/api/create-reel/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ theme })
+                });
+                
+                const data = await res.json();
+                if (data.success) {
+                    window.location.href = `/processing/${data.story_id}/`;
+                } else {
+                    throw new Error(data.error || 'Failed to create reel');
+                }
+            } catch (error) {
+                alert('Error: ' + error.message);
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-magic mr-2"></i>Create';
+            }
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

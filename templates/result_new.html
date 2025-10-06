@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ story.title }} - AI Reels</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #0f172a 0%, #020617 80%);
+      color: white;
+      min-height: 100vh;
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    .video-container {
+      position: relative;
+      background: #000;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .scene-card {
+      transition: all 0.3s ease;
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(10px);
+    }
+
+    .scene-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- Header -->
+  <header class="fixed w-full top-0 z-50 py-4 bg-gray-900 bg-opacity-90 backdrop-blur-xl border-b border-gray-800">
+    <div class="max-w-7xl mx-auto flex justify-between items-center px-6">
+      <a href="/" class="text-2xl font-extrabold tracking-tight hover:text-blue-400 transition">AI Reels</a>
+      <nav class="space-x-8 text-gray-300 font-medium">
+        <a href="/" class="hover:text-white transition">Home</a>
+        <a href="/gallery/" class="hover:text-white transition">Gallery</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="pt-24 pb-20 px-6">
+    <div class="max-w-7xl mx-auto">
+      
+      <!-- Success Banner -->
+      <div class="text-center mb-12">
+        <div class="inline-block mb-6">
+          <div class="w-24 h-24 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full flex items-center justify-center shadow-2xl">
+            <i class="fas fa-check text-white text-5xl"></i>
+          </div>
+        </div>
+        <h1 class="text-5xl md:text-6xl font-black mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+          Your Reel is Ready!
+        </h1>
+        <p class="text-xl text-gray-300">🎉 Your AI-generated video is complete and ready to share</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Main Video Player -->
+        <div class="lg:col-span-2">
+          <div class="glass-card rounded-2xl overflow-hidden shadow-2xl">
+            <!-- Video -->
+            <div class="video-container">
+              {% if reel.status == 'completed' and reel.video_path %}
+              <video id="reelVideo" controls class="w-full" autoplay>
+                <source src="/media/{{ reel.video_path }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              {% else %}
+              <div class="w-full h-96 flex items-center justify-center bg-gray-900">
+                <div class="text-center">
+                  <i class="fas fa-video-slash text-6xl text-gray-600 mb-4"></i>
+                  <p class="text-gray-400">Video not available</p>
+                </div>
+              </div>
+              {% endif %}
+            </div>
+            
+            <!-- Video Info -->
+            <div class="p-8">
+              <h2 class="text-3xl font-black mb-3">{{ story.title }}</h2>
+              <p class="text-gray-400 text-lg mb-6">{{ story.theme }}</p>
+              
+              <!-- Stats -->
+              <div class="flex items-center gap-6 mb-8 text-sm">
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-clock text-blue-400"></i>
+                  <span class="font-semibold">{{ reel.duration|floatformat:0 }}s</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-film text-blue-400"></i>
+                  <span class="font-semibold">{{ scenes|length }} Scenes</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i class="fas fa-robot text-blue-400"></i>
+                  <span class="font-semibold">AI Generated</span>
+                </div>
+              </div>
+              
+              <!-- Action Buttons -->
+              <div class="flex flex-wrap gap-4">
+                <a href="/media/{{ reel.video_path }}" download class="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-4 px-6 rounded-xl transition shadow-lg text-center">
+                  <i class="fas fa-download mr-2"></i>Download
+                </a>
+                <button onclick="shareReel()" class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-4 px-6 rounded-xl transition">
+                  <i class="fas fa-share-alt mr-2"></i>Share
+                </button>
+              </div>
+              
+              <!-- Social Share -->
+              <div class="mt-8 pt-8 border-t border-gray-700">
+                <p class="text-gray-400 font-semibold mb-4">Share on social media:</p>
+                <div class="flex gap-3">
+                  <button onclick="shareOn('twitter')" class="w-12 h-12 bg-blue-400 hover:bg-blue-500 text-white rounded-xl transition flex items-center justify-center">
+                    <i class="fab fa-twitter text-xl"></i>
+                  </button>
+                  <button onclick="shareOn('facebook')" class="w-12 h-12 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition flex items-center justify-center">
+                    <i class="fab fa-facebook-f text-xl"></i>
+                  </button>
+                  <button onclick="shareOn('linkedin')" class="w-12 h-12 bg-blue-700 hover:bg-blue-800 text-white rounded-xl transition flex items-center justify-center">
+                    <i class="fab fa-linkedin-in text-xl"></i>
+                  </button>
+                  <button onclick="copyLink()" class="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white rounded-xl transition flex items-center justify-center">
+                    <i class="fas fa-link text-xl"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="space-y-6">
+          
+          <!-- Scenes Preview -->
+          <div class="glass-card rounded-2xl p-6 shadow-2xl">
+            <h3 class="text-2xl font-black mb-6 flex items-center">
+              <i class="fas fa-images mr-3 text-blue-400"></i>
+              Scenes
+            </h3>
+            <div class="space-y-4 max-h-96 overflow-y-auto">
+              {% for scene in scenes %}
+              <div class="scene-card rounded-xl overflow-hidden cursor-pointer border border-gray-700" onclick="seekToScene({{ forloop.counter0 }})">
+                {% if scene.image_path %}
+                <img src="{{ scene.image_path }}" alt="Scene {{ scene.scene_number }}" class="w-full h-32 object-cover">
+                {% else %}
+                <div class="w-full h-32 bg-gradient-to-br from-purple-900 to-blue-900 flex items-center justify-center">
+                  <i class="fas fa-image text-4xl text-gray-600"></i>
+                </div>
+                {% endif %}
+                <div class="p-3">
+                  <p class="text-sm font-bold mb-1">Scene {{ scene.scene_number }}</p>
+                  <p class="text-xs text-gray-400 line-clamp-2">{{ scene.description }}</p>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+          </div>
+          
+          <!-- Create Another -->
+          <div class="glass-card rounded-2xl p-6 shadow-2xl text-center">
+            <div class="text-5xl mb-4">✨</div>
+            <h3 class="text-xl font-black mb-3">Love it?</h3>
+            <p class="text-gray-400 mb-6">Create another amazing reel!</p>
+            <a href="/" class="block bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-6 rounded-xl transition shadow-lg">
+              <i class="fas fa-plus mr-2"></i>Create New Reel
+            </a>
+          </div>
+          
+          <!-- Stats Card -->
+          <div class="glass-card rounded-2xl p-6 shadow-2xl">
+            <h3 class="text-xl font-black mb-4">Details</h3>
+            <div class="space-y-3 text-sm">
+              <div class="flex justify-between">
+                <span class="text-gray-400">Created:</span>
+                <span class="font-bold">{{ story.created_at|date:"M d, Y" }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Duration:</span>
+                <span class="font-bold">{{ reel.duration|floatformat:0 }}s</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Scenes:</span>
+                <span class="font-bold">{{ scenes|length }}</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-gray-400">Quality:</span>
+                <span class="font-bold text-green-400">HD</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-10 bg-gray-950 border-t border-gray-800">
+    <div class="max-w-4xl mx-auto px-6">
+      <p class="text-gray-400 text-sm mb-4">
+        Built with ❤️ by the AI Reel Creator Team
+      </p>
+      <p class="text-gray-600 text-xs">
+        © 2025 AI Reels. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const video = document.getElementById('reelVideo');
+    const videoError = document.getElementById('videoError');
+    
+    // Handle video errors
+    if (video) {
+      video.addEventListener('error', function() {
+        video.style.display = 'none';
+        if (videoError) {
+          videoError.classList.remove('hidden');
+        }
+      });
+      
+      video.addEventListener('loadeddata', function() {
+        console.log('Video loaded successfully');
+      });
+    }
+    
+    // Seek to scene
+    function seekToScene(sceneIndex) {
+      if (!video) return;
+      const sceneDuration = {{ reel.duration }} / {{ scenes|length }};
+      video.currentTime = sceneIndex * sceneDuration;
+      video.play();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    
+    // Share functions
+    function shareReel() {
+      if (navigator.share) {
+        navigator.share({
+          title: '{{ story.title }}',
+          text: 'Check out my AI-generated reel!',
+          url: window.location.href
+        });
+      } else {
+        copyLink();
+      }
+    }
+    
+    function shareOn(platform) {
+      const url = encodeURIComponent(window.location.href);
+      const text = encodeURIComponent('Check out my AI-generated reel: {{ story.title }}');
+      
+      const urls = {
+        'twitter': `https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+        'facebook': `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+        'linkedin': `https://www.linkedin.com/sharing/share-offsite/?url=${url}`
+      };
+      
+      if (urls[platform]) {
+        window.open(urls[platform], '_blank', 'width=600,height=400');
+      }
+    }
+    
+    function copyLink() {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        // Show toast notification
+        const toast = document.createElement('div');
+        toast.className = 'fixed bottom-8 right-8 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-4 rounded-xl shadow-2xl z-50 font-bold';
+        toast.innerHTML = '<i class="fas fa-check mr-2"></i>Link copied!';
+        document.body.appendChild(toast);
+        
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          toast.style.transition = 'opacity 0.3s';
+          setTimeout(() => toast.remove(), 300);
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="gradient-bg text-white py-20">
+    <div class="container mx-auto px-6 text-center">
+        <h1 class="text-5xl md:text-6xl font-bold mb-6">
+            <i class="fas fa-sparkles mr-3"></i>
+            Create Amazing Video Reels
+        </h1>
+        <p class="text-xl md:text-2xl mb-8 text-gray-100">
+            Transform any theme into a captivating story with AI-generated visuals
+        </p>
+        <div class="max-w-2xl mx-auto">
+            <div class="bg-white rounded-lg shadow-2xl p-8">
+                <form id="reelForm" class="space-y-6">
+                    <div>
+                        <label for="theme" class="block text-left text-gray-700 font-semibold mb-2">
+                            <i class="fas fa-lightbulb mr-2 text-yellow-500"></i>
+                            Enter Your Theme or Idea
+                        </label>
+                        <input 
+                            type="text" 
+                            id="theme" 
+                            name="theme" 
+                            placeholder="e.g., A Magical Forest Adventure, Love Beyond Time, Journey to Mars..."
+                            class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-purple-500 focus:outline-none text-gray-800 text-lg"
+                            required
+                        >
+                    </div>
+                    <button 
+                        type="submit" 
+                        id="createBtn"
+                        class="w-full gradient-bg text-white font-bold py-4 px-6 rounded-lg hover:opacity-90 transition duration-300 text-lg shadow-lg"
+                    >
+                        <i class="fas fa-magic mr-2"></i>
+                        Create My Reel
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Status Section (Hidden by default) -->
+<section id="statusSection" class="hidden py-12">
+    <div class="container mx-auto px-6">
+        <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-xl p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">
+                <i class="fas fa-cog fa-spin mr-3 text-purple-600"></i>
+                Creating Your Reel
+            </h2>
+                <p class="text-gray-600 text-lg">Sit back and watch the magic happen ✨</p>
+                <div class="progress-bar mt-4 rounded-full"></div>
+            </div>
+            
+            <!-- Progress Steps -->
+            <div class="space-y-6">
+                <div id="step1" class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg">
+                    <div class="spinner"></div>
+                    <div>
+                        <h3 class="font-semibold text-lg">Step 1: Generating Story</h3>
+                        <p class="text-gray-600">Creating a creative narrative based on your theme...</p>
+                    </div>
+                </div>
+                
+                <div id="step2" class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg opacity-50">
+                    <div class="w-10 h-10 rounded-full bg-gray-300"></div>
+                    <div>
+                        <h3 class="font-semibold text-lg">Step 2: Generating Visuals</h3>
+                        <p class="text-gray-600">Creating stunning AI-generated images for each scene...</p>
+                    </div>
+                </div>
+                
+                <div id="step3" class="flex items-center space-x-4 p-4 bg-gray-50 rounded-lg opacity-50">
+                    <div class="w-10 h-10 rounded-full bg-gray-300"></div>
+                    <div>
+                        <h3 class="font-semibold text-lg">Step 3: Compiling Video</h3>
+                        <p class="text-gray-600">Assembling your reel with transitions and effects...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Story Preview -->
+            <div id="storyPreview" class="hidden mt-8 p-6 bg-purple-50 rounded-lg border-2 border-purple-200">
+                <h3 class="text-2xl font-bold text-purple-800 mb-4" id="storyTitle"></h3>
+                <p class="text-gray-700 leading-relaxed" id="storyContent"></p>
+            </div>
+            
+            <!-- Scenes Preview -->
+            <div id="scenesPreview" class="hidden mt-8">
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-images mr-2 text-purple-600"></i>
+                    Generated Scenes
+                </h3>
+                <div id="scenesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Scenes will be inserted here -->
+                </div>
+            </div>
+            
+            <!-- Video Player -->
+            <div id="videoPlayer" class="hidden mt-8">
+                <h3 class="text-3xl font-bold text-center text-gray-800 mb-6">
+                    <i class="fas fa-check-circle mr-2 text-green-500"></i>
+                    Your Reel is Ready!
+                </h3>
+                <div class="bg-black rounded-lg overflow-hidden shadow-2xl">
+                    <video id="reelVideo" controls class="w-full">
+                        <source id="videoSource" src="" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+                <div class="mt-6 flex justify-center space-x-4">
+                    <a id="downloadBtn" href="#" download class="bg-green-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-green-600 transition">
+                        <i class="fas fa-download mr-2"></i>
+                        Download Reel
+                    </a>
+                    <button onclick="location.reload()" class="bg-purple-500 text-white font-bold py-3 px-6 rounded-lg hover:bg-purple-600 transition">
+                        <i class="fas fa-plus mr-2"></i>
+                        Create Another
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden mt-8 p-6 bg-red-50 rounded-lg border-2 border-red-200">
+                <h3 class="text-xl font-bold text-red-800 mb-2">
+                    <i class="fas fa-exclamation-triangle mr-2"></i>
+                    Error
+                </h3>
+                <p class="text-red-700" id="errorText"></p>
+                <button onclick="location.reload()" class="mt-4 bg-red-500 text-white font-bold py-2 px-4 rounded hover:bg-red-600 transition">
+                    Try Again
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="py-16 bg-white">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">
+            How It Works
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="text-center p-6 card-hover bg-gray-50 rounded-lg">
+                <div class="text-5xl mb-4">
+                    <i class="fas fa-pen-fancy text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">1. Enter Theme</h3>
+                <p class="text-gray-600">Simply provide a theme or idea for your story</p>
+            </div>
+            
+            <div class="text-center p-6 card-hover bg-gray-50 rounded-lg">
+                <div class="text-5xl mb-4">
+                    <i class="fas fa-robot text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">2. AI Creates</h3>
+                <p class="text-gray-600">AI generates story, scenes, and stunning visuals</p>
+            </div>
+            
+            <div class="text-center p-6 card-hover bg-gray-50 rounded-lg">
+                <div class="text-5xl mb-4">
+                    <i class="fas fa-video text-purple-600"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-3">3. Get Your Reel</h3>
+                <p class="text-gray-600">Download and share your professional video reel</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Reels Section -->
+{% if recent_stories %}
+<section class="py-16 bg-gray-50">
+    <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">
+            <i class="fas fa-fire mr-3 text-orange-500"></i>
+            Recent Creations
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for story in recent_stories %}
+            <div class="bg-white rounded-lg shadow-lg overflow-hidden card-hover">
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">{{ story.title }}</h3>
+                    <p class="text-gray-600 mb-4">{{ story.theme }}</p>
+                    <a href="/reel/{{ story.id }}/" class="text-purple-600 font-semibold hover:text-purple-800">
+                        View Reel <i class="fas fa-arrow-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let storyId = null;
+    let checkInterval = null;
+    
+    document.getElementById('reelForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const theme = document.getElementById('theme').value.trim();
+        if (!theme) return;
+        
+        // Disable form
+        document.getElementById('createBtn').disabled = true;
+        document.getElementById('createBtn').innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Starting...';
+        
+        try {
+            // Create reel
+            const response = await fetch('/api/create-reel/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ theme })
+            });
+            
+            const data = await response.json();
+            
+            if (data.success) {
+                storyId = data.story_id;
+                
+                // Show status section
+                document.getElementById('statusSection').classList.remove('hidden');
+                
+                // Scroll to status
+                document.getElementById('statusSection').scrollIntoView({ behavior: 'smooth' });
+                
+                // Start checking status
+                checkInterval = setInterval(checkStatus, 3000);
+                checkStatus(); // Check immediately
+            } else {
+                throw new Error(data.error || 'Failed to create reel');
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+            document.getElementById('createBtn').disabled = false;
+            document.getElementById('createBtn').innerHTML = '<i class="fas fa-magic mr-2"></i>Create My Reel';
+        }
+    });
+    
+    async function checkStatus() {
+        if (!storyId) return;
+        
+        try {
+            const response = await fetch(`/api/story/${storyId}/status/`);
+            const data = await response.json();
+            
+            // Update UI based on status
+            if (data.status === 'generating') {
+                updateStep(1, true);
+                
+                // Show story if available
+                if (data.content && data.title) {
+                    document.getElementById('storyTitle').textContent = data.title;
+                    document.getElementById('storyContent').textContent = data.content;
+                    document.getElementById('storyPreview').classList.remove('hidden');
+                }
+            } else if (data.status === 'completed') {
+                updateStep(1, true);
+                updateStep(2, true);
+                
+                // Show scenes
+                if (data.scenes && data.scenes.length > 0) {
+                    displayScenes(data.scenes);
+                }
+                
+                // Check reel status
+                if (data.reel) {
+                    if (data.reel.status === 'processing') {
+                        updateStep(3, true);
+                    } else if (data.reel.status === 'completed' && data.reel.video_path) {
+                        updateStep(3, true);
+                        displayVideo(data.reel.video_path);
+                        clearInterval(checkInterval);
+                    } else if (data.reel.status === 'failed') {
+                        showError(data.reel.error_message || 'Failed to compile video');
+                        clearInterval(checkInterval);
+                    }
+                }
+            } else if (data.status === 'failed') {
+                showError(data.error_message || 'Failed to generate story');
+                clearInterval(checkInterval);
+            }
+        } catch (error) {
+            console.error('Error checking status:', error);
+        }
+    }
+    
+    function updateStep(stepNum, completed) {
+        const step = document.getElementById(`step${stepNum}`);
+        step.classList.remove('opacity-50');
+        
+        if (completed) {
+            const spinner = step.querySelector('.spinner');
+            if (spinner) {
+                spinner.className = 'w-10 h-10 rounded-full bg-green-500 flex items-center justify-center';
+                spinner.innerHTML = '<i class="fas fa-check text-white"></i>';
+            }
+        }
+    }
+    
+    function displayScenes(scenes) {
+        const grid = document.getElementById('scenesGrid');
+        grid.innerHTML = '';
+        
+        scenes.forEach(scene => {
+            if (scene.image_path) {
+                const sceneDiv = document.createElement('div');
+                sceneDiv.className = 'bg-white rounded-lg shadow-md overflow-hidden';
+                sceneDiv.innerHTML = `
+                    <img src="${scene.image_path}" alt="Scene ${scene.scene_number}" class="w-full h-48 object-cover">
+                    <div class="p-3">
+                        <p class="text-sm text-gray-700">${scene.description}</p>
+                    </div>
+                `;
+                grid.appendChild(sceneDiv);
+            }
+        });
+        
+        document.getElementById('scenesPreview').classList.remove('hidden');
+    }
+    
+    function displayVideo(videoPath) {
+        document.getElementById('videoSource').src = videoPath;
+        document.getElementById('reelVideo').load();
+        document.getElementById('downloadBtn').href = videoPath;
+        document.getElementById('videoPlayer').classList.remove('hidden');
+        
+        // Scroll to video
+        document.getElementById('videoPlayer').scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    function showError(message) {
+        document.getElementById('errorText').textContent = message;
+        document.getElementById('errorMessage').classList.remove('hidden');
+    }
+</script>
+{% endblock %}
