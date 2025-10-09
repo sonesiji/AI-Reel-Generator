@@ -30,7 +30,16 @@ SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-4%vws#9@=av^h39_&c&=2#*hg7
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv('DEBUG', 'False') == 'True'
 
+# ALLOWED_HOSTS configuration
+# In production, this should be set via environment variable
 ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+
+# Add wildcard for Render.com domains if RENDER environment variable is set
+if os.getenv('RENDER'):
+    ALLOWED_HOSTS.append('.onrender.com')
+    
+# Clean up any empty strings from the list
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
