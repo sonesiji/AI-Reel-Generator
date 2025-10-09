@@ -19,8 +19,7 @@ db.sqlite3-journal
 /static/
 *.pot
 
-# Environment variables
-.env
+
 
 # IDE
 .vscode/

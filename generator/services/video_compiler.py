@@ -10,6 +10,7 @@ from moviepy.editor import (
 from moviepy.video.fx.all import fadein, fadeout
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+from generator.services.audio_manager import AudioManager
 
 
 class VideoCompilerService:
@@ -19,6 +20,7 @@ class VideoCompilerService:
         self.media_root = Path(settings.MEDIA_ROOT)
         self.videos_dir = self.media_root / 'videos'
         self.videos_dir.mkdir(parents=True, exist_ok=True)
+        self.audio_manager = AudioManager()
     
     def compile_reel(self, scenes: List[Dict], story_id: int) -> tuple[str, float]:
         """
@@ -72,6 +74,18 @@ class VideoCompilerService:
             final_clip.close()
             for clip in clips:
                 clip.close()
+            
+            # Add background audio if available
+            theme = scenes[0].get('theme', '') if scenes else ''
+            video_with_audio = self.audio_manager.add_audio_to_video(
+                str(output_path),
+                theme=theme,
+                music_volume=0.3
+            )
+            
+            # If audio was added, update the path
+            if video_with_audio != str(output_path):
+                output_filename = Path(video_with_audio).name
             
             return f"videos/{output_filename}", total_duration
             

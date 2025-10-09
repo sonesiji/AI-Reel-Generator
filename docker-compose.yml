@@ -1,0 +1,54 @@
+services:
+  web:
+    build: .
+    container_name: ai_reel_generator
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - .:/app
+      - media_data:/app/media
+      - static_data:/app/static
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DEBUG=True
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    networks:
+      - ai_reel_network
+
+  # Optional: Add PostgreSQL database (currently using SQLite)
+  # db:
+  #   image: postgres:15-alpine
+  #   container_name: ai_reel_db
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+  #   environment:
+  #     - POSTGRES_DB=ai_reel_db
+  #     - POSTGRES_USER=ai_reel_user
+  #     - POSTGRES_PASSWORD=changeme123
+  #   ports:
+  #     - "5432:5432"
+  #   networks:
+  #     - ai_reel_network
+
+  # Optional: Add Redis for caching and task queue
+  # redis:
+  #   image: redis:7-alpine
+  #   container_name: ai_reel_redis
+  #   ports:
+  #     - "6379:6379"
+  #   networks:
+  #     - ai_reel_network
+
+volumes:
+  media_data:
+  static_data:
+  # postgres_data:
+
+networks:
+  ai_reel_network:
+    driver: bridge
