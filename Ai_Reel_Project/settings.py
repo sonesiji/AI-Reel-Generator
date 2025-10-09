@@ -76,6 +76,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'Ai_Reel_Project.wsgi.application'
 
+# Port configuration for Render deployment
+PORT = os.getenv('PORT', '8000')
+
 
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases

@@ -3,7 +3,7 @@ services:
     name: ai-reel-generator
     env: python
     buildCommand: "./build.sh"
-    startCommand: "gunicorn Ai_Reel_Project.wsgi:application"
+    startCommand: "gunicorn Ai_Reel_Project.wsgi:application --bind 0.0.0.0:$PORT"
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.0
@@ -14,7 +14,9 @@ services:
       - key: DATABASE_PATH
         value: /var/data
       - key: ALLOWED_HOSTS
-        sync: false
+        fromService:
+          type: web
+          property: host
       # Optional: Add your API keys here or set them in the Render dashboard
       - key: REPLICATE_API_TOKEN
         sync: false
